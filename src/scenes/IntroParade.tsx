@@ -20,25 +20,23 @@ export const IntroParade: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Kamera panning menyusuri lorong museum
   const bgPanX = interpolate(frame, [0, 180], [0, -1450], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // Barisan 9 karakter berjalan melintasi layar
   const paradeX = interpolate(frame, [0, 180], [260, -2580], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   const titlePop = spring({
-    frame: Math.max(0, frame - 14),
+    frame: Math.max(0, frame - 8),
     fps,
-    config: { damping: 14, stiffness: 100 },
+    config: { damping: 14, stiffness: 110 },
   });
 
-  const subOpacity = interpolate(frame, [26, 48], [0, 1], {
+  const subOpacity = interpolate(frame, [6, 20], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -57,7 +55,7 @@ export const IntroParade: React.FC = () => {
         style={{
           pointerEvents: "none",
           background:
-            "radial-gradient(ellipse at 50% 42%, rgba(255, 206, 130, 0.16) 0%, rgba(0, 0, 0, 0) 62%)",
+            "radial-gradient(ellipse at 50% 38%, rgba(255, 206, 130, 0.18) 0%, rgba(0, 0, 0, 0) 62%)",
         }}
       />
 
@@ -65,11 +63,11 @@ export const IntroParade: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: 430,
+          top: 375,
           left: 0,
           display: "flex",
           alignItems: "flex-end",
-          gap: 48,
+          gap: 44,
           transform: `translateX(${paradeX}px)`,
         }}
       >
@@ -80,16 +78,16 @@ export const IntroParade: React.FC = () => {
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              width: 320,
+              width: 310,
             }}
           >
             {/* Plakat nama di atas kepala */}
             <div
               style={{
-                marginBottom: 18,
+                marginBottom: 16,
                 padding: "8px 20px",
                 borderRadius: 8,
-                background: "rgba(12, 10, 14, 0.86)",
+                background: "rgba(12, 10, 14, 0.9)",
                 border: `2px solid ${curse.accent}`,
                 boxShadow: `0 0 18px ${curse.accent}55`,
                 fontFamily: FONT_BODY,
@@ -106,7 +104,7 @@ export const IntroParade: React.FC = () => {
             <Character
               id={curse.id}
               frame={frame + curse.index * 9}
-              scale={1.32}
+              scale={1.22}
               walking
               uid={`intro-${curse.index}`}
             />
@@ -114,7 +112,7 @@ export const IntroParade: React.FC = () => {
         ))}
       </div>
 
-      <BottomVignette strength={1.05} />
+      <BottomVignette strength={1.08} />
 
       {/* Judul Utama */}
       <div
@@ -122,7 +120,7 @@ export const IntroParade: React.FC = () => {
           position: "absolute",
           left: 56,
           right: 56,
-          bottom: 160,
+          bottom: 155,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -133,11 +131,16 @@ export const IntroParade: React.FC = () => {
         <div
           style={{
             fontFamily: FONT_BODY,
-            fontSize: 24,
+            fontSize: 25,
             fontWeight: 800,
-            letterSpacing: 6,
-            color: "#F5B971",
+            letterSpacing: 5,
+            color: "#FDE68A",
             marginBottom: 14,
+            padding: "6px 20px",
+            borderRadius: 999,
+            background: "rgba(245, 185, 113, 0.14)",
+            border: "1px solid rgba(253, 230, 138, 0.45)",
+            textShadow: "0 2px 10px rgba(0,0,0,0.9)",
             opacity: subOpacity,
           }}
         >
@@ -152,8 +155,8 @@ export const IntroParade: React.FC = () => {
             letterSpacing: 3,
             color: "#FFFFFF",
             textShadow:
-              "0 0 42px rgba(245, 185, 113, 0.72), 0 8px 28px rgba(0,0,0,0.95)",
-            transform: `translateY(${(1 - titlePop) * 40}px) scale(${0.92 + titlePop * 0.08})`,
+              "0 0 42px rgba(245, 185, 113, 0.78), 0 8px 28px rgba(0,0,0,0.98)",
+            transform: `translateY(${(1 - titlePop) * 36}px) scale(${0.92 + titlePop * 0.08})`,
           }}
         >
           9 KUTUKAN NYATA
@@ -163,10 +166,11 @@ export const IntroParade: React.FC = () => {
           style={{
             marginTop: 22,
             fontFamily: FONT_BODY,
-            fontSize: 33,
-            fontWeight: 500,
-            lineHeight: 1.4,
-            color: "#E2E8F0",
+            fontSize: 34,
+            fontWeight: 600,
+            lineHeight: 1.42,
+            color: "#FFFFFF",
+            textShadow: "0 4px 18px rgba(0,0,0,0.95)",
             maxWidth: 880,
             opacity: subOpacity,
           }}
