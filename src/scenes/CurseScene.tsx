@@ -31,9 +31,8 @@ export const CurseScene: React.FC<CurseSceneProps> = ({ curse }) => {
   const isAct1 = frame < ACT_1_END;
   const actFrame = isAct1 ? frame : frame - ACT_1_END;
 
-  // Variasi sudut museum agar tidak monoton antar kondisi
   const museumPanX = -140 - ((curse.index - 1) % 3) * 860 - frame * 0.65;
-  const cameraZoom = interpolate(frame, [0, ACT_1_END], [1.03, 1.13], {
+  const cameraZoom = interpolate(frame, [0, ACT_1_END], [1.02, 1.1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -44,7 +43,6 @@ export const CurseScene: React.FC<CurseSceneProps> = ({ curse }) => {
     config: { damping: 16, stiffness: 105 },
   });
 
-  // Transisi kilat tengah (Babak 1 -> Babak 2) & akhir adegan
   const midWhip = interpolate(frame, [ACT_1_END - 8, ACT_1_END + 8], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -60,6 +58,10 @@ export const CurseScene: React.FC<CurseSceneProps> = ({ curse }) => {
     }
   );
 
+  // Beri ruang ekstra atas khusus karakter berpayung atau bertubuh raksasa
+  const charScale = curse.id === "water-allergy" ? 1.52 : 1.6;
+  const charTop = curse.id === "water-allergy" ? 315 : 275;
+
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#08080D" }}>
       {isAct1 ? (
@@ -74,7 +76,7 @@ export const CurseScene: React.FC<CurseSceneProps> = ({ curse }) => {
           <AbsoluteFill
             style={{
               pointerEvents: "none",
-              background: `radial-gradient(ellipse 46% 58% at 50% 38%, ${curse.accent}36 0%, rgba(12, 10, 14, 0.2) 56%, rgba(5, 5, 8, 0.72) 100%)`,
+              background: `radial-gradient(ellipse 46% 58% at 50% 40%, ${curse.accent}38 0%, rgba(12, 10, 14, 0.2) 56%, rgba(5, 5, 8, 0.72) 100%)`,
             }}
           />
 
@@ -86,14 +88,14 @@ export const CurseScene: React.FC<CurseSceneProps> = ({ curse }) => {
               display: "flex",
               justifyContent: "center",
               alignItems: "flex-start",
-              paddingTop: 220,
-              transform: `scale(${0.92 + charPop * 0.08 + frame * 0.0005}) translateY(${(1 - charPop) * 32}px)`,
+              paddingTop: charTop,
+              transform: `scale(${0.92 + charPop * 0.08 + frame * 0.0004}) translateY(${(1 - charPop) * 28}px)`,
             }}
           >
             <Character
               id={curse.id}
               frame={frame}
-              scale={1.96}
+              scale={charScale}
               uid={`scene-${curse.index}`}
             />
           </div>
