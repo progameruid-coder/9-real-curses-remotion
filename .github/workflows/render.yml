@@ -30,6 +30,9 @@ jobs:
       - name: Install Remotion browser
         run: npx remotion browser ensure
 
+      - name: Generate BGM & SFX audio
+        run: node scripts/generate-audio.mjs
+
       - name: Render video
         run: npx remotion render src/index.ts ${{ inputs.composition || 'Preview' }} out/video.mp4
 
