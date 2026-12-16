@@ -1,18 +1,29 @@
-
 name: Render Remotion Video
 
 on:
   workflow_dispatch:
+    inputs:
+      composition:
+        description: "Pilih versi render (Preview = 15 detik cepat, Main = 90 detik penuh)"
+        required: true
+        default: "Preview"
+        type: choice
+        options:
+          - Preview
+          - Main
 
 jobs:
   render:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-  
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - name: Install dependencies
         run: npm install
 
@@ -20,11 +31,11 @@ jobs:
         run: npx remotion browser ensure
 
       - name: Render video
-        run: npm run render
+        run: npx remotion render src/index.ts ${{ inputs.composition || 'Preview' }} out/video.mp4
 
       - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
-          name: 9-real-curses-video
+          name: 9-kutukan-nyata-${{ inputs.composition || 'Preview' }}
           path: out/video.mp4
           if-no-files-found: error
